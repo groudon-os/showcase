@@ -150,3 +150,85 @@ function on_density_change(idx)
     ui_set_text("density-label", "Layout density: " .. name)
     record_event("Density: " .. name)
 end
+
+function on_demo_menu()
+    record_event("Opened Context Menu")
+    ui_show_menu(300, 260, {
+        { id = "open", label = "Open File...", icon = "document-open-symbolic", accel = "Ctrl+O" },
+        { id = "copy", label = "Copy Sample Text", icon = "edit-copy-symbolic", accel = "Ctrl+C" },
+        { separator = true },
+        { id = "disabled", label = "Unavailable Action", disabled = true },
+        { id = "reset", label = "Reset Counter", icon = "window-close-symbolic", accel = "Del", destructive = true }
+    }, "on_menu_choice")
+end
+
+function on_menu_choice(id)
+    if id == "open" then
+        on_demo_chooser()
+    elseif id == "copy" then
+        on_demo_copy()
+    elseif id == "reset" then
+        on_demo_dialog()
+    else
+        ui_set_text("dialog-status", "Menu selected: " .. tostring(id))
+        record_event("Menu: " .. tostring(id))
+    end
+end
+
+function on_demo_dialog()
+    record_event("Opened MessageDialog")
+    ui_show_dialog({
+        title = "Reset Showcase Counter?",
+        body = "This confirms the Granite MessageDialog with a clear destructive action verb and Escape/Cancel dismissal.",
+        icon = "dialog-warning-symbolic",
+        cancel_label = "Cancel",
+        confirm_label = "Reset Counter",
+        destructive = true,
+        on_confirm = "on_dialog_confirmed"
+    })
+end
+
+function on_dialog_confirmed()
+    interactions = 0
+    ui_set_text("status-event", "Counter reset")
+    ui_set_text("status-count", "0 interactions")
+    ui_set_text("dialog-status", "Confirmed: counter reset to 0")
+    ui_show_toast("Interaction counter reset")
+end
+
+function on_demo_chooser()
+    record_event("Opened File Chooser")
+    ui_show_file_chooser("open", "/", "notes.txt", "on_file_chosen")
+end
+
+function on_file_chosen(path)
+    if path ~= nil then
+        ui_set_text("dialog-status", "Chosen file: " .. tostring(path))
+        record_event("File: " .. tostring(path))
+        ui_show_toast("Selected: " .. tostring(path))
+    else
+        ui_set_text("dialog-status", "File chooser cancelled")
+        record_event("Chooser cancelled")
+    end
+end
+
+function on_demo_copy()
+    ui_clipboard_copy("Hello from Milotic Showcase!")
+    ui_set_text("dialog-status", "Copied sample text to clipboard")
+    record_event("Clipboard Copy")
+    ui_show_toast("Copied to system clipboard")
+end
+
+function on_demo_paste()
+    ui_clipboard_paste()
+    record_event("Clipboard Paste")
+end
+
+function on_clipboard_data(text)
+    if text == nil or text == "" then
+        ui_set_text("dialog-status", "Clipboard is empty")
+    else
+        ui_set_text("dialog-status", "Clipboard: " .. tostring(text))
+        ui_show_toast("Pasted: " .. tostring(text))
+    end
+end

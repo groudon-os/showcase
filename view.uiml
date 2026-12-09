@@ -99,6 +99,19 @@
                                 <button id="btn-toast-card" icon="notification-symbolic" on-click="on_show_toast">Trigger Toast</button>
                             </box>
                         </box>
+
+                        <box class="card">
+                            <label class="title-3">Dialogs &amp; Menus</label>
+                            <label class="caption">Elementary context menus with symbolic icons and keyboard shortcuts, modal Granite dialogs, native file chooser, and clipboard.</label>
+                            <box class="row spaced wrap-row">
+                                <button id="btn-demo-menu" icon="open-menu-symbolic" on-click="on_demo_menu">Context Menu</button>
+                                <button id="btn-demo-dialog" icon="dialog-information-symbolic" on-click="on_demo_dialog">Message Dialog</button>
+                                <button id="btn-demo-chooser" icon="document-open-symbolic" on-click="on_demo_chooser">File Chooser</button>
+                                <button id="btn-demo-copy" icon="edit-copy-symbolic" on-click="on_demo_copy">Copy Sample</button>
+                                <button id="btn-demo-paste" icon="edit-paste-symbolic" on-click="on_demo_paste">Paste</button>
+                            </box>
+                            <label id="dialog-status" class="dim-label">Right-click the HeaderBar or any text field for built-in menus.</label>
+                        </box>
                     </box>
                 </scroll-view>
 
