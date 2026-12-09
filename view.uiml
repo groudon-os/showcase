@@ -1,7 +1,7 @@
 <window title="Milotic Showcase" width="880" height="580" min-width="640" min-height="420">
     <header-bar>
-        <search-field id="showcase-search" slot="start" placeholder="Filter widgets..." on-input="on_search"/>
-        <mode-buttons id="section-tabs" slot="center" items="Controls|Inputs|Typography|Icons" selected="0" on-change="on_tab_change"/>
+        <search-field id="search-box" slot="start" placeholder="Filter widgets..." on-input="on_search"/>
+        <mode-buttons id="section-tabs" slot="center" items="Controls|Inputs|Layout|Icons" selected="0" on-change="on_tab_change"/>
         <button id="btn-toast-hdr" slot="end" class="suggested" on-click="on_show_toast">Show Toast</button>
     </header-bar>
 
@@ -20,7 +20,7 @@
                     </box>
                     <box id="nav-typography" on-click="on_nav_typography">
                         <icon name="text-x-generic-symbolic" size="16"/>
-                        <label>Typography</label>
+                        <label>Layout &amp; Type</label>
                     </box>
                     <box id="nav-icons" on-click="on_nav_icons">
                         <icon name="view-grid-symbolic" size="16"/>
@@ -37,7 +37,7 @@
             <stack id="main-stack" active="page-controls">
                 <scroll-view id="page-controls">
                     <box class="content-area">
-                        <box class="card">
+                        <box id="card-buttons" class="card">
                             <label class="title-3">Buttons &amp; Linked Groups</label>
                             <box class="row spaced wrap-row">
                                 <button id="btn-standard" on-click="on_btn_standard">Standard</button>
@@ -57,7 +57,7 @@
                             </box>
                         </box>
 
-                        <box class="card">
+                        <box id="card-toggles" class="card">
                             <label class="title-3">Toggles &amp; Selection</label>
                             <box class="row spaced between">
                                 <label>Automatic dark style preview</label>
@@ -83,7 +83,7 @@
                             </grid>
                         </box>
 
-                        <box class="card">
+                        <box id="card-range" class="card">
                             <label class="title-3">Range, Progress &amp; Feedback</label>
                             <box class="row spaced between">
                                 <label>Interactive Slider</label>
@@ -100,9 +100,9 @@
                             </box>
                         </box>
 
-                        <box class="card">
+                        <box id="card-dialogs" class="card">
                             <label class="title-3">Dialogs &amp; Menus</label>
-                            <label class="caption">Elementary context menus with symbolic icons and keyboard shortcuts, modal Granite dialogs, native file chooser, and clipboard.</label>
+                            <label class="caption wrap-text">Elementary context menus with symbolic icons and keyboard shortcuts, modal Granite dialogs, native file chooser, and clipboard.</label>
                             <box class="row spaced wrap-row">
                                 <button id="btn-demo-menu" icon="open-menu-symbolic" on-click="on_demo_menu">Context Menu</button>
                                 <button id="btn-demo-dialog" icon="dialog-information-symbolic" on-click="on_demo_dialog">Message Dialog</button>
@@ -110,47 +110,47 @@
                                 <button id="btn-demo-copy" icon="edit-copy-symbolic" on-click="on_demo_copy">Copy Sample</button>
                                 <button id="btn-demo-paste" icon="edit-paste-symbolic" on-click="on_demo_paste">Paste</button>
                             </box>
-                            <label id="dialog-status" class="dim-label">Right-click the HeaderBar or any text field for built-in menus.</label>
+                            <label id="dialog-status" class="dim-label wrap-text">Right-click the HeaderBar or any text field for built-in menus.</label>
                         </box>
                     </box>
                 </scroll-view>
 
                 <scroll-view id="page-inputs">
                     <box class="content-area">
-                        <box class="card">
+                        <box id="card-text-inputs" class="card">
                             <label class="title-3">Text &amp; Search Entries</label>
-                            <label class="caption">Type directly into the field and press Enter to submit.</label>
+                            <label class="caption wrap-text">Type directly into the field and press Enter to submit.</label>
                             <text-field id="demo-text" placeholder="Type a window note..." on-input="on_text_input" on-submit="on_text_submit"/>
-                            <label id="text-echo" class="dim-label">Live value: (empty)</label>
+                            <label id="text-echo" class="dim-label wrap-text">Live value: (empty)</label>
                             <box class="separator"/>
                             <label class="title-4">Segmented ModeButtons</label>
                             <mode-buttons id="density-mode" items="Compact|Comfortable|Spacious" selected="1" on-change="on_density_change"/>
                             <label id="density-label" class="caption">Layout density: Comfortable</label>
                         </box>
 
-                        <box class="card">
+                        <box id="card-hig" class="card">
                             <label class="title-3">Pantheon &amp; Apple HIG Ergonomics</label>
-                            <label class="dim-label">Buttons commit only when released inside their hit box. Press Tab or Shift+Tab to cycle keyboard focus across interactive controls with zero idle CPU usage.</label>
+                            <label class="dim-label wrap-text">Buttons commit only when released inside their hit box. Press Tab or Shift+Tab to cycle keyboard focus across interactive controls with zero idle CPU usage.</label>
                         </box>
                     </box>
                 </scroll-view>
 
                 <scroll-view id="page-typography">
                     <box class="content-area">
-                        <box class="card">
+                        <box id="card-typography" class="card">
                             <label class="title-1">Title 1 — Inter Bold 24pt</label>
                             <label class="title-2">Title 2 — Inter SemiBold 18pt</label>
                             <label class="title-3">Title 3 — Inter SemiBold 15pt</label>
                             <label class="title-4">Title 4 — Section Heading 13pt</label>
                             <box class="separator"/>
-                            <label>Body Regular 13pt — Linear-light grayscale antialiasing over Q16.16 Retina coordinates.</label>
-                            <label class="caption">Caption 11pt — Secondary explanatory copy with 6pt and 12pt HIG rhythm.</label>
+                            <label class="wrap-text">Body Regular 13pt — Linear-light grayscale antialiasing over Q16.16 Retina coordinates.</label>
+                            <label class="caption wrap-text">Caption 11pt — Secondary explanatory copy with 6pt and 12pt HIG rhythm.</label>
                             <box class="row spaced">
                                 <label class="accent-label">Aqua Accent Highlight</label>
                                 <label class="badge">GFNT1 v1</label>
                             </box>
                             <box class="code-well">
-                                <label class="monospace">ui_set_text("status-event", "Hello from Kahlua 5.5")</label>
+                                <label class="monospace wrap-text">ui_set_text("status-event", "Hello from Kahlua 5.5")</label>
                             </box>
                         </box>
                     </box>
@@ -158,17 +158,17 @@
 
                 <scroll-view id="page-icons">
                     <box class="content-area">
-                        <box class="card">
+                        <box id="card-vector" class="card">
                             <box class="row spaced">
                                 <vector src="icon.gvec" width="64" height="64"/>
                                 <box class="tight grow-col">
                                     <label class="title-3">Direct Bundle GVEC v1 Artwork</label>
-                                    <label class="dim-label">Rendered analytically from this bundle&apos;s own icon.gvec using 12-bit IEC 61966-2-1 linear-light compositing.</label>
+                                    <label class="dim-label wrap-text">Rendered analytically from this bundle&apos;s own icon.gvec using 12-bit IEC 61966-2-1 linear-light compositing.</label>
                                 </box>
                             </box>
                         </box>
 
-                        <box class="card">
+                        <box id="card-icon-pack" class="card">
                             <label class="title-3">System Icon Pack (icons.gvp)</label>
                             <grid columns="4" gap="12">
                                 <box class="icon-tile">

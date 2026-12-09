@@ -3,7 +3,64 @@
 local interactions = 0
 local pages = { "page-controls", "page-inputs", "page-typography", "page-icons" }
 local nav_ids = { "nav-controls", "nav-inputs", "nav-typography", "nav-icons" }
+local section_names = { "Controls", "Inputs", "Layout", "Icons" }
 local densities = { "Compact", "Comfortable", "Spacious" }
+
+local all_cards = {
+    "card-buttons",
+    "card-toggles",
+    "card-range",
+    "card-dialogs",
+    "card-text-inputs",
+    "card-hig",
+    "card-typography",
+    "card-vector",
+    "card-icon-pack"
+}
+
+local section_keywords = {
+    { page = 0, keywords = "controls widget widgets" },
+    { page = 1, keywords = "inputs input" },
+    { page = 2, keywords = "layout typography type" },
+    { page = 3, keywords = "icons icon" }
+}
+
+local card_catalog = {
+    { id = "card-buttons",     page = 0, keywords = "button buttons flat suggested destructive disabled linked align save" },
+    { id = "card-toggles",     page = 0, keywords = "switch toggle toggles checkbox check radio selection dark retina" },
+    { id = "card-range",       page = 0, keywords = "slider range progress spin spinner toast feedback" },
+    { id = "card-dialogs",     page = 0, keywords = "dialog dialogs menu menus context chooser file clipboard copy paste granite" },
+    { id = "card-text-inputs", page = 1, keywords = "text entry entries field search mode segmented density compact spacious" },
+    { id = "card-hig",         page = 1, keywords = "hig pantheon apple ergonomics focus tab keyboard" },
+    { id = "card-typography",  page = 2, keywords = "font inter mono monospace title caption badge code gfnt accent heading body" },
+    { id = "card-vector",      page = 3, keywords = "gvec vector artwork linear svg" },
+    { id = "card-icon-pack",   page = 3, keywords = "pack gvp symbolic grid folder terminal files settings network" }
+}
+
+local function trim_lower(s)
+    if s == nil then
+        return ""
+    end
+    local n = string.len(s)
+    local a = 1
+    while a <= n and string.sub(s, a, a) == " " do
+        a = a + 1
+    end
+    local b = n
+    while b >= a and string.sub(s, b, b) == " " do
+        b = b - 1
+    end
+    if a > b then
+        return ""
+    end
+    return string.lower(string.sub(s, a, b))
+end
+
+local function show_all_cards()
+    for i = 1, #all_cards do
+        ui_remove_class(all_cards[i], "hidden")
+    end
+end
 
 local function record_event(msg)
     interactions = interactions + 1
@@ -24,35 +81,76 @@ local function select_page(idx)
 end
 
 function on_tab_change(idx)
+    show_all_cards()
     select_page(idx)
-    record_event("Tab " .. tostring(idx + 1))
+    record_event("Tab: " .. (section_names[idx + 1] or tostring(idx + 1)))
 end
 
 function on_nav_controls()
+    show_all_cards()
     select_page(0)
     record_event("Page: Controls")
 end
 
 function on_nav_inputs()
+    show_all_cards()
     select_page(1)
     record_event("Page: Inputs")
 end
 
 function on_nav_typography()
+    show_all_cards()
     select_page(2)
-    record_event("Page: Typography")
+    record_event("Page: Layout")
 end
 
 function on_nav_icons()
+    show_all_cards()
     select_page(3)
     record_event("Page: Icons")
 end
 
 function on_search(text)
-    if text == "" then
+    local q = trim_lower(text)
+    if q == "" then
+        show_all_cards()
         record_event("Filter cleared")
+        return
+    end
+
+    -- 1. Direct section-name match jumps to that section with all its cards visible
+    for i = 1, #section_keywords do
+        if string.find(section_keywords[i].keywords, q) ~= nil then
+            local target_page = section_keywords[i].page
+            show_all_cards()
+            select_page(target_page)
+            record_event("Filter: " .. section_names[target_page + 1])
+            return
+        end
+    end
+
+    -- 2. Widget/card keyword match filters matching cards and jumps to first matching section
+    local first_page = nil
+    local match_count = 0
+    for i = 1, #card_catalog do
+        local c = card_catalog[i]
+        if string.find(c.keywords, q) ~= nil then
+            ui_remove_class(c.id, "hidden")
+            if first_page == nil then
+                first_page = c.page
+            end
+            match_count = match_count + 1
+        else
+            ui_add_class(c.id, "hidden")
+        end
+    end
+
+    if first_page ~= nil then
+        select_page(first_page)
+        record_event("Filter: " .. text .. " (" .. section_names[first_page + 1] .. ")")
     else
-        record_event("Filter: " .. text)
+        show_all_cards()
+        record_event("No match: " .. text)
     end
 end
 
