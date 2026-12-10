@@ -8,7 +8,7 @@
     <overlay>
         <split-pane position="210">
             <box class="sidebar">
-                <label class="sidebar-heading">WIDGET CATEGORIES</label>
+                <label class="sidebar-heading">Widget Categories</label>
                 <list-box id="nav-list">
                     <box id="nav-controls" checked="true" on-click="on_nav_controls">
                         <icon name="preferences-system-symbolic" size="16"/>
