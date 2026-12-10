@@ -147,7 +147,7 @@
                             <label class="caption wrap-text">Caption 11pt — Secondary explanatory copy with 6pt and 12pt HIG rhythm.</label>
                             <box class="row spaced">
                                 <label class="accent-label">Aqua Accent Highlight</label>
-                                <label class="badge">GFNT1 v1</label>
+                                <label class="badge">GFNT</label>
                             </box>
                             <box class="code-well">
                                 <label class="monospace wrap-text">ui_set_text("status-event", "Hello from Kahlua 5.5")</label>
