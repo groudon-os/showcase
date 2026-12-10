@@ -168,6 +168,49 @@
                             </box>
                         </box>
 
+                        <box id="card-cursors" class="card">
+                            <label class="title-3">Cursors &amp; Animated GVEC</label>
+                            <label class="caption wrap-text">Hover any chip to preview live Retina GVEC cursors with dynamic hotspots. Progress and Wait animate with 0% idle CPU when static.</label>
+                            <grid columns="4" gap="8">
+                                <box class="cursor-chip cur-default">
+                                    <label class="caption">default</label>
+                                </box>
+                                <box class="cursor-chip cur-pointer">
+                                    <label class="caption">pointer</label>
+                                </box>
+                                <box class="cursor-chip cur-text">
+                                    <label class="caption">text</label>
+                                </box>
+                                <box class="cursor-chip cur-grab">
+                                    <label class="caption">grab</label>
+                                </box>
+                                <box class="cursor-chip cur-grabbing">
+                                    <label class="caption">grabbing</label>
+                                </box>
+                                <box class="cursor-chip cur-crosshair">
+                                    <label class="caption">crosshair</label>
+                                </box>
+                                <box class="cursor-chip cur-zoom-in">
+                                    <label class="caption">zoom-in</label>
+                                </box>
+                                <box class="cursor-chip cur-zoom-out">
+                                    <label class="caption">zoom-out</label>
+                                </box>
+                                <box class="cursor-chip cur-help">
+                                    <label class="caption">help</label>
+                                </box>
+                                <box class="cursor-chip cur-not-allowed">
+                                    <label class="caption">not-allowed</label>
+                                </box>
+                                <box class="cursor-chip animated cur-progress">
+                                    <label class="accent-label">progress</label>
+                                </box>
+                                <box class="cursor-chip animated cur-wait">
+                                    <label class="accent-label">wait</label>
+                                </box>
+                            </grid>
+                        </box>
+
                         <box id="card-icon-pack" class="card">
                             <label class="title-3">System Icon Pack (icons.gvp)</label>
                             <grid columns="4" gap="12">

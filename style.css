@@ -62,3 +62,30 @@
     border: 1pt @border-subtle;
     border-radius: 6pt;
 }
+
+.cursor-chip {
+    align: center;
+    justify: center;
+    padding: 8pt 6pt;
+    background: @window-bg;
+    border: 1pt @border-subtle;
+    border-radius: 6pt;
+}
+
+.cursor-chip.animated {
+    background: @accent-bg;
+    border: 1pt @accent-border;
+}
+
+.cur-default { cursor: default; }
+.cur-pointer { cursor: pointer; }
+.cur-text { cursor: text; }
+.cur-grab { cursor: grab; }
+.cur-grabbing { cursor: grabbing; }
+.cur-crosshair { cursor: crosshair; }
+.cur-zoom-in { cursor: zoom-in; }
+.cur-zoom-out { cursor: zoom-out; }
+.cur-help { cursor: help; }
+.cur-not-allowed { cursor: not-allowed; }
+.cur-progress { cursor: progress; }
+.cur-wait { cursor: wait; }
